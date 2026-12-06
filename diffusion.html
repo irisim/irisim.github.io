@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diffusion Models Beyond Image Generation — Iris Eting</title>
+  <meta name="description" content="Exploring diffusion models as a framework for solving inverse problems under unconventional, non-Gaussian noise regimes.">
+  <meta name="author" content="Iris Eting">
+  <meta property="og:title" content="Diffusion Models Beyond Image Generation — Iris Eting">
+  <meta property="og:description" content="Exploring diffusion models as a framework for solving inverse problems under unconventional, non-Gaussian noise regimes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/me/hero.jpg">
+  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="index.html">Iris<span>.</span></a>
+      <div class="nav__actions">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#work" aria-current="page">Work</a></li>
+          <li><a href="gallery.html">Art</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch light or dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button class="icon-btn nav__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-head">
+      <div class="container">
+        <a class="back" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> All projects</a>
+        <span class="eyebrow">Deep learning research &middot; Diffusion models &middot; 2025</span>
+        <h1>Diffusion Models Beyond Image Generation</h1>
+        <p class="lead">Exploring diffusion models as a framework for solving inverse problems under unconventional noise regimes, applied to underwater image restoration.</p>
+        <ul class="meta">
+          <li><b>Project</b>Independent, solo research</li>
+          <li><b>Areas</b>Diffusion models &middot; Inverse problems &middot; Non-Gaussian denoising &middot; Training dynamics</li>
+          <li><b>Domain</b>Underwater image restoration</li>
+          <li><b>Code</b>Private research code &middot; selected results shown</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="oc-sec" style="padding-top:32px">
+      <div class="container">
+        <div class="dm-tri dm-tri--big"><figure><img src="projects/media/diffusion/s01-clean.jpg" alt="Clean reference: a white castle courtyard" width="274" height="274" loading="lazy"><figcaption>Clean reference</figcaption></figure><figure><img src="projects/media/diffusion/s01-input.jpg" alt="Degraded input: a white castle courtyard" width="274" height="274" loading="lazy"><figcaption>Degraded input</figcaption></figure><figure><img src="projects/media/diffusion/s01-restored.jpg" alt="Restored: a white castle courtyard" width="274" height="274" loading="lazy"><figcaption>Restored</figcaption></figure></div><p class="dm-psnr">PSNR 12.7 &rarr; <b>23.4 dB</b> <span>(+10.7)</span></p>
+        <p class="hero-cap">A held-out validation image: the clean scene, the same scene after simulated underwater degradation, and the model&rsquo;s restoration.</p>
+      </div>
+    </section>
+
+    <!-- 01 motivation -->
+    <section class="oc-sec oc-sec--soft">
+      <div class="container">
+        <span class="eyebrow">01 &middot; Research motivation</span>
+        <h2 class="oc-h2">Revisiting diffusion as a denoising framework</h2>
+        <p class="oc-intro">Diffusion models are best known for generating images, but at their core they are <strong>denoisers</strong>: networks that learn to remove corruption, one small step at a time. Generation is just the case where you start from pure noise.</p>
+        <p class="oc-intro">That makes them a natural candidate for <strong>restoration</strong>, which is an inverse problem: recovering a clean image from a corrupted observation. This project explores diffusion models in that role, under corruption very different from the Gaussian noise they are usually built around.</p>
+      </div>
+    </section>
+
+    <!-- 02 formulation -->
+    <section class="oc-sec">
+      <div class="container">
+        <span class="eyebrow">02 &middot; The problem</span>
+        <h2 class="oc-h2">The restoration challenge</h2>
+        <p class="oc-intro">Underwater, light is absorbed and scattered by the water: colours fade, a haze builds up, and the image gets noisier. This corruption is <strong>non-Gaussian</strong> and depends on the scene, and real underwater photos come with no clean version to learn from or compare against.</p>
+        <div class="dm-note"><b>A nuance worth keeping</b><p>Even with a good understanding of how underwater images degrade, restoration is ill-posed: colour and detail lost to the water are gone. A learned statistical prior is what fills that gap with plausible content.</p></div>
+      </div>
+    </section>
+
+    <!-- 03 challenge -->
+    <section class="oc-sec oc-sec--soft">
+      <div class="container">
+        <span class="eyebrow">03 &middot; Technical challenge</span>
+        <h2 class="oc-h2">Training outside the conventional regime</h2>
+        <p class="oc-intro">Standard diffusion training is built around one kind of corruption, Gaussian noise. Moving to a different domain and noise regime breaks several of its assumptions at once:</p>
+        <div class="trio">
+          <div><i>01</i><b>Non-Gaussian noise</b><p>Underwater degradation is structured and depends on the scene: colour casts, haze and lost contrast, not independent noise per pixel.</p></div>
+          <div><i>02</i><b>A different operating regime</b><p>Restoring a degraded photo is not generating an image from scratch. The model works in a regime that conventional diffusion training was not designed for.</p></div>
+          <div><i>03</i><b>Training stability and convergence</b><p>With these shifts in domain and regime, the off-the-shelf setup did not train reliably. Getting stable, convergent training became the core research problem.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 investigation -->
+    <section class="oc-sec">
+      <div class="container">
+        <span class="eyebrow">04 &middot; Experimental investigation</span>
+        <h2 class="oc-h2">Getting to stable training</h2>
+        <p class="oc-intro">Through systematic experimentation, I investigated <strong>training dynamics, convergence and the design choices of the diffusion process</strong> in this non-standard regime, and reached stable training.</p>
+        <p class="fine dm-fine">This is unpublished research. Methodological details are intentionally not described here.</p>
+      </div>
+    </section>
+
+    <!-- 05 results -->
+    <section class="oc-sec oc-sec--soft">
+      <div class="container">
+        <span class="eyebrow">05 &middot; Results</span>
+        <h2 class="oc-h2">Restoration on held-out images</h2>
+        <p class="oc-intro">Quantitative results are reported on 50 held-out images under controlled, reference-assisted degradation conditions, with PSNR measured between the model&rsquo;s actual input and output against the same clean original. Real underwater photographs, in the gallery below, are evaluated qualitatively, without access to clean references.</p>
+        <div class="oc-stats dm-stats">
+          <div><b>13.7 &rarr; 21.5 dB</b><span>mean PSNR, degraded input vs. restored</span></div>
+          <div><b>+7.8 dB</b><span>mean gain (median +7.4 dB)</span></div>
+          <div><b>50 / 50</b><span>images where PSNR improved</span></div>
+        </div>
+        <div class="panel dm-chart">
+          <h3 class="dm-ch">Distribution of PSNR gain</h3>
+          <svg viewBox="0 0 900 280" role="img" aria-label="Histogram of PSNR gain for 50 held-out images: 0 between +0 and +2 dB, 2 between +2 and +4 dB, 12 between +4 and +6 dB, 15 between +6 and +8 dB, 11 between +8 and +10 dB, 6 between +10 and +12 dB, 3 between +12 and +14 dB, 1 between +14 and +16 dB"><line class="grid" x1="44" x2="888" y1="234.0" y2="234.0"/><text class="ax" x="36" y="238.0" text-anchor="end">0</text><line class="grid" x1="44" x2="888" y1="172.8" y2="172.8"/><text class="ax" x="36" y="176.8" text-anchor="end">5</text><line class="grid" x1="44" x2="888" y1="111.6" y2="111.6"/><text class="ax" x="36" y="115.6" text-anchor="end">10</text><line class="grid" x1="44" x2="888" y1="50.5" y2="50.5"/><text class="ax" x="36" y="54.5" text-anchor="end">15</text><text class="ax" x="96.8" y="252" text-anchor="middle">+0&ndash;2</text><g class="bin"><title>+2 to +4 dB: 2 images</title><rect class="bar" x="151.5" y="209.5" width="101.5" height="24.5" rx="4"/><text class="val" x="202.2" y="202.5" text-anchor="middle">2</text></g><text class="ax" x="202.2" y="252" text-anchor="middle">+2&ndash;4</text><g class="bin"><title>+4 to +6 dB: 12 images</title><rect class="bar" x="257.0" y="87.2" width="101.5" height="146.8" rx="4"/><text class="val" x="307.8" y="80.2" text-anchor="middle">12</text></g><text class="ax" x="307.8" y="252" text-anchor="middle">+4&ndash;6</text><g class="bin"><title>+6 to +8 dB: 15 images</title><rect class="bar" x="362.5" y="50.5" width="101.5" height="183.5" rx="4"/><text class="val" x="413.2" y="43.5" text-anchor="middle">15</text></g><text class="ax" x="413.2" y="252" text-anchor="middle">+6&ndash;8</text><g class="bin"><title>+8 to +10 dB: 11 images</title><rect class="bar" x="468.0" y="99.4" width="101.5" height="134.6" rx="4"/><text class="val" x="518.8" y="92.4" text-anchor="middle">11</text></g><text class="ax" x="518.8" y="252" text-anchor="middle">+8&ndash;10</text><g class="bin"><title>+10 to +12 dB: 6 images</title><rect class="bar" x="573.5" y="160.6" width="101.5" height="73.4" rx="4"/><text class="val" x="624.2" y="153.6" text-anchor="middle">6</text></g><text class="ax" x="624.2" y="252" text-anchor="middle">+10&ndash;12</text><g class="bin"><title>+12 to +14 dB: 3 images</title><rect class="bar" x="679.0" y="197.3" width="101.5" height="36.7" rx="4"/><text class="val" x="729.8" y="190.3" text-anchor="middle">3</text></g><text class="ax" x="729.8" y="252" text-anchor="middle">+12&ndash;14</text><g class="bin"><title>+14 to +16 dB: 1 image</title><rect class="bar" x="784.5" y="221.8" width="101.5" height="12.2" rx="4"/><text class="val" x="835.2" y="214.8" text-anchor="middle">1</text></g><text class="ax" x="835.2" y="252" text-anchor="middle">+14&ndash;16</text><text class="ax" x="472.0" y="274" text-anchor="middle">PSNR gain over the degraded input (dB)</text></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 gallery -->
+    <section class="oc-sec">
+      <div class="container">
+        <span class="eyebrow">06 &middot; Restoration gallery</span>
+        <h2 class="oc-h2">Capabilities and limitations</h2>
+        <p class="oc-intro">Drag the slider to compare. <strong>Simulated</strong> examples come with the clean original, so they can be measured. <strong>Real underwater photos</strong> have no clean reference: the model was trained only on simulated degradation, and it still recovers much of the colour the water absorbed, but some photos come out over-corrected. Both the strong and the weak results are included.</p>
+        <div class="dmg" id="dmg">
+          <div class="dmg__tabs" role="tablist">
+            <button role="tab" aria-selected="true" data-set="syn">Simulated degradation</button>
+            <button role="tab" aria-selected="false" data-set="real">Real underwater photos</button>
+          </div>
+          <div class="dmg__stage">
+            <div class="dmg__cmp">
+              <img class="dmg__after" alt="" width="274" height="274">
+              <img class="dmg__before" alt="" width="274" height="274">
+              <span class="dmg__lab dmg__lab--l">Input</span><span class="dmg__lab dmg__lab--r">Restored</span>
+              <span class="dmg__handle" aria-hidden="true"></span>
+              <input class="dmg__range" type="range" min="0" max="100" value="50" aria-label="Comparison slider: drag to reveal the input or the restored image">
+            </div>
+            <figure class="dmg__gt"><img alt="" width="274" height="274"><figcaption>Clean original</figcaption></figure>
+          </div>
+          <div class="dmg__bar">
+            <button class="dmg__nav" data-d="-1" aria-label="Previous example">&larr;</button>
+            <p class="dmg__info" aria-live="polite"></p>
+            <button class="dmg__nav" data-d="1" aria-label="Next example">&rarr;</button>
+          </div>
+          <div class="dmg__thumbs"></div>
+        </div>
+        <p class="fine dm-fine">All images are actual model outputs at the model&rsquo;s working resolution. Real photos have no ground truth, so they are a qualitative test only.</p>
+      </div>
+    </section>
+
+    <!-- 06 reflection -->
+    <section class="oc-sec">
+      <div class="container">
+        <span class="eyebrow">07 &middot; Reflection</span>
+        <h2 class="oc-h2">What I would take further</h2>
+        <div class="insights">
+          <div><b>Heavy degradation is still hard</b><p>The stronger the degradation, the more the restoration relies on the learned prior, and the more residual noise and colour error remain.</p></div>
+          <div><b>Closing the sim-to-real gap</b><p>Colour recovery carries over to real photos, but over-correction shows that simulated corruption only approximates real water. Narrowing that gap is the natural next step.</p></div>
+          <div><b>Measuring without a reference</b><p>Real underwater images have no clean ground truth. No-reference quality scores gave mixed signals here, one rising and another falling, so judging real-world results needs a better measure.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container" style="padding-bottom:96px">
+        <nav class="case-nav" aria-label="More projects" style="margin-top:0">
+          <a href="snowboard.html"><span>&larr; Previous</span><b>Computer-Vision Snowboarding Game</b></a>
+          <a class="next" href="openchair.html"><span>Next &rarr;</span><b>Beyond Object Hallucinations</b></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>&copy; <span data-year>2026</span> Iris Eting &middot; Herzliya, Israel</span>
+      <span><a href="https://github.com/irisim" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/iris-eting-786a89222/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp; <a href="https://www.instagram.com/iriseting/" target="_blank" rel="noopener">Instagram</a></span>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
+
+<script>
+(() => {
+  const DATA = {"syn": [{"src": "projects/media/diffusion/s01", "a": 12.69, "b": 23.35, "hard": false}, {"src": "projects/media/diffusion/s02", "a": 11.72, "b": 26.55, "hard": false}, {"src": "projects/media/diffusion/s03", "a": 14.59, "b": 25.65, "hard": false}, {"src": "projects/media/diffusion/s04", "a": 11.9, "b": 24.38, "hard": false}, {"src": "projects/media/diffusion/s05", "a": 12.0, "b": 19.44, "hard": false}, {"src": "projects/media/diffusion/s06", "a": 11.24, "b": 20.29, "hard": false}, {"src": "projects/media/diffusion/s07", "a": 12.8, "b": 26.39, "hard": false}, {"src": "projects/media/diffusion/s08", "a": 17.44, "b": 27.48, "hard": false}, {"src": "projects/media/diffusion/s09", "a": 12.71, "b": 24.39, "hard": false}, {"src": "projects/media/diffusion/s10", "a": 10.82, "b": 13.67, "hard": true}, {"src": "projects/media/diffusion/s11", "a": 9.82, "b": 15.66, "hard": true}, {"src": "projects/media/diffusion/s12", "a": 10.69, "b": 15.11, "hard": true}], "real": [{"src": "projects/media/diffusion/r01", "over": false}, {"src": "projects/media/diffusion/r02", "over": false}, {"src": "projects/media/diffusion/r03", "over": false}, {"src": "projects/media/diffusion/r04", "over": false}, {"src": "projects/media/diffusion/r05", "over": false}, {"src": "projects/media/diffusion/r06", "over": false}, {"src": "projects/media/diffusion/r07", "over": true}, {"src": "projects/media/diffusion/r08", "over": true}, {"src": "projects/media/diffusion/r09", "over": true}]};
+  const g = document.getElementById('dmg'); if (!g) return;
+  const before = g.querySelector('.dmg__before'), after = g.querySelector('.dmg__after'), gt = g.querySelector('.dmg__gt');
+  const range = g.querySelector('.dmg__range'), cmp = g.querySelector('.dmg__cmp'), info = g.querySelector('.dmg__info'), thumbs = g.querySelector('.dmg__thumbs');
+  let set = 'syn', i = 0;
+  const setPos = v => cmp.style.setProperty('--pos', v + '%');
+  function show(k) {
+    const list = DATA[set]; i = (k + list.length) % list.length; const e = list[i];
+    before.src = e.src + '-input.jpg'; after.src = e.src + '-restored.jpg';
+    before.alt = 'Degraded input'; after.alt = 'Restored output';
+    gt.hidden = set !== 'syn';
+    if (set === 'syn') { gt.querySelector('img').src = e.src + '-clean.jpg'; gt.querySelector('img').alt = 'Clean original'; }
+    let t = `<b>${i + 1} / ${list.length}</b>`;
+    if (set === 'syn') t += ` &middot; PSNR ${e.a.toFixed(1)} &rarr; ${e.b.toFixed(1)} dB <span class="up">(+${(e.b - e.a).toFixed(1)})</span>`;
+    if (e.hard) t += ' <span class="tag">Among the weakest</span>';
+    if (e.over) t += ' <span class="tag">Over-corrected</span>';
+    if (set === 'real' && !e.over) t += ' &middot; real photo, no clean reference';
+    info.innerHTML = t;
+    thumbs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === i));
+  }
+  function load(s) {
+    set = s; thumbs.innerHTML = '';
+    DATA[set].forEach((e, j) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Example ' + (j + 1));
+      if (e.hard || e.over) b.classList.add('flag');
+      b.innerHTML = `<img src="${e.src}-restored.jpg" alt="" loading="lazy">`; b.onclick = () => show(j); thumbs.appendChild(b);
+    });
+    g.querySelectorAll('[role=tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.set === set));
+    show(0);
+  }
+  g.querySelectorAll('[role=tab]').forEach(t => t.onclick = () => load(t.dataset.set));
+  g.querySelectorAll('.dmg__nav').forEach(b => b.onclick = () => show(i + +b.dataset.d));
+  range.addEventListener('input', () => setPos(range.value)); setPos(50);
+  load('syn');
+})();
+</script>
