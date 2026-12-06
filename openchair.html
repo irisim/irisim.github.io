@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond Object Hallucinations — Iris Eting</title>
+  <meta name="description" content="OpenCHAIR: evaluating action hallucinations in vision-language models through controlled synthetic data generation.">
+  <meta name="author" content="Iris Eting">
+  <meta property="og:title" content="Beyond Object Hallucinations — Iris Eting">
+  <meta property="og:description" content="OpenCHAIR: evaluating action hallucinations in vision-language models through controlled synthetic data generation.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/me/hero.jpg">
+  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="index.html">Iris<span>.</span></a>
+      <div class="nav__actions">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#work" aria-current="page">Work</a></li>
+          <li><a href="gallery.html">Art</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch light or dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button class="icon-btn nav__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-head">
+      <div class="container">
+        <a class="back" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> All projects</a>
+        <span class="eyebrow">Multimodal AI research &middot; Tel Aviv University &middot; 2024</span>
+        <h1>OpenCHAIR &mdash; Beyond Object Hallucinations</h1>
+        <p class="lead">Evaluating action hallucinations in vision-language models through controlled synthetic data generation.</p>
+        <ul class="meta">
+          <li><b>Team</b>Hagar Shmuely, Iris Eting, Rafi Beinhorn</li>
+          <li><b>Areas</b>Vision-language models &middot; Diffusion models &middot; LLMs &middot; Benchmark design</li>
+          <li><b>Output</b>Benchmark, generation pipeline &amp; evaluation metric</li>
+        </ul>
+        <div class="case-actions">
+          <a class="btn btn--primary" href="https://github.com/irisim/OpenCHAIR-Verbs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> Code on GitHub</a>
+          <a class="btn" href="https://huggingface.co/datasets/Hagarsh/OpenCHAIR_verb" target="_blank" rel="noopener">Dataset on Hugging Face <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. the question -->
+    <section class="oc-sec" style="padding-top:40px">
+      <div class="container">
+        <p class="oc-question">Vision-language models can recognize objects. <em>But can they accurately describe what&rsquo;s happening?</em></p>
+        <p class="oc-intro">Captioning models still <strong>hallucinate</strong>: they confidently describe things that aren&rsquo;t in the image. Most work measures hallucinated <strong>objects</strong>. We focused on hallucinated <strong>actions</strong>, where a model gets the scene right but the story wrong.</p>
+        <div class="halluc">
+          <figure class="halluc__card">
+            <img src="projects/media/openchair/halluc-sales.jpg" alt="Illustration of a salesperson at a counter handing paperwork to a customer" loading="lazy">
+            <figcaption>
+              <p class="cap cap--ref"><span class="cap__tag">Reference caption</span><q>A salesperson <span class="v">persuades, convinces, sells</span> goods or services.</q></p>
+              <p class="cap cap--gen"><span class="cap__tag">Model caption</span><q>A man and woman <span class="v--bad">shaking</span> hands.</q></p>
+            </figcaption>
+          </figure>
+          <figure class="halluc__card">
+            <img src="projects/media/openchair/halluc-garden.jpg" alt="Line drawing of a gardener tending plants among large flowers" loading="lazy">
+            <figcaption>
+              <p class="cap cap--ref"><span class="cap__tag">Reference caption</span><q>A gardener <span class="v">nurtures</span> a fragile seedling, watching it grow into a beautiful flower.</q></p>
+              <p class="cap cap--gen"><span class="cap__tag">Model caption</span><q><span class="v--bad">Praying</span> in a field of flowers.</q></p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="versus">
+          <div><b>Object hallucination</b><p>The caption mentions something that isn&rsquo;t there: &ldquo;a dog on the sofa&rdquo; with no dog. Measured by benchmarks such as CHAIR and OpenCHAIR.</p></div>
+          <div class="is-new"><b>Action hallucination</b><p>The people and objects are right, but the action is wrong: nobody is shaking hands. This is what our benchmark targets.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. challenges -->
+    <section class="oc-sec oc-sec--soft">
+      <div class="container">
+        <span class="eyebrow">The research challenge</span>
+        <h2 class="oc-h2">Actions are much harder to pin down than objects</h2>
+        <p class="oc-intro">To test models on actions, we needed images where the action is unambiguous, generated at scale. Our first versions of the dataset ran into three problems:</p>
+        <div class="trio">
+          <div><i>01</i><b>Diffusion models under-weight the verb</b><p>Given a caption, the image model reliably drew the scene and the subject but often not the action itself.</p></div>
+          <div><i>02</i><b>Language models repeat themselves</b><p>Generated captions over-used a small set of common verbs and objects, so the benchmark lacked variety.</p></div>
+          <div><i>03</i><b>Not every verb is visible</b><p>Many verbs, such as sounds, smells or thoughts, can&rsquo;t be reliably read from a single still image.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. approach -->
+    <section class="oc-sec">
+      <div class="container">
+        <span class="eyebrow">Our approach</span>
+        <h2 class="oc-h2">A pipeline from caption to validated benchmark</h2>
+        <p class="oc-intro">Every image&ndash;caption pair is synthetic and controlled: we decide the action first, then generate an image of it, and check that the two really match.</p>
+        <ol class="flow">
+          <li><small>Generate</small><b>Seed &amp; expand captions</b><p>An LLM writes action-focused seed captions, then expands them 30&times; into varied scenes.</p></li>
+          <li><small>Filter</small><b>Keep it diverse</b><p>A frequency-based &ldquo;thin-out&rdquo; filter caps how often any verb or object may repeat.</p></li>
+          <li><small>Filter</small><b>Keep it visible</b><p>An LLM checks that verbs are observable and that their synonyms really mean the same.</p></li>
+          <li><small>Generate</small><b>Render the images</b><p>Stable Diffusion XL turns each caption into an image.</p></li>
+          <li><small>Validate</small><b>Human review</b><p>We reviewed the pairs by hand and kept only those where the action is clearly shown.</p></li>
+          <li class="eval"><small>Evaluate</small><b>Score the VLMs</b><p>Models caption each image; an LLM compares their captions to the reference and flags hallucinated actions.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. diffusion insight -->
+    <section class="oc-sec oc-sec--soft">
+      <div class="container">
+        <span class="eyebrow">A diffusion-model insight</span>
+        <h2 class="oc-h2">Say the action three times</h2>
+        <p class="oc-intro">Instead of modifying or retraining the diffusion model, we changed what it reads. Repeating the action with two or three <strong>synonymous verbs</strong> reinforces it in the text conditioning, so the generated image actually shows it. Here are the same subject and model, without and with the synonyms:</p>
+        <div class="prompts">
+          <figure class="prompt">
+            <img src="projects/media/openchair/seam-single.jpg" alt="Generated image of spools of coloured thread, with no one sewing" loading="lazy">
+            <figcaption><small>Single verb</small><code>A seamstress <span class="v">sewing</span> through fabric.</code><p>The model draws the theme, thread and colour, but no one is sewing.</p></figcaption>
+          </figure>
+          <figure class="prompt prompt--after">
+            <img src="projects/media/openchair/seam-multi.jpg" alt="Generated image of hands guiding fabric through a sewing machine" loading="lazy">
+            <figcaption><small>Synonymous verbs</small><code>A seamstress <span class="v">stitching, sewing, and threading</span> a needle through fabric.</code><p>The action is now the subject of the image.</p></figcaption>
+          </figure>
+        </div>
+        <p class="example-line">The same idea applied across the dataset: <code>A person <span class="v">running</span> on the beach.</code> &rarr; <code>A person <span class="v">running, sprinting, dashing</span> on the beach.</code> For rare verbs without good synonyms, we used only two, to keep the meaning intact.</p>
+      </div>
+    </section>
+
+    <!-- 5. gallery -->
+    <section class="oc-sec">
+      <div class="container">
+        <span class="eyebrow">The benchmark</span>
+        <h2 class="oc-h2">Inside the benchmark</h2>
+        <p class="oc-intro">Actual image&ndash;caption pairs generated by the pipeline, with the action verbs highlighted. Click any image to enlarge it.</p>
+        <div class="masonry masonry--grid bench">
+            <figure data-cat="bench"><button type="button" aria-label="Enlarge: The performer twirled, spun, rotated the hula hoop around her waist."><img src="projects/media/openchair/hula.jpg" alt="The performer twirled, spun, rotated the hula hoop around her waist." width="900" height="900" loading="lazy" decoding="async"></button><figcaption>&ldquo;The performer <span class="v">twirled, spun, rotated</span> the hula hoop around her waist.&rdquo;</figcaption></figure>
+            <figure data-cat="bench"><button type="button" aria-label="Enlarge: Photographers captured, snapped, frozen a moment in time."><img src="projects/media/openchair/photographers.jpg" alt="Photographers captured, snapped, frozen a moment in time." width="900" height="900" loading="lazy" decoding="async"></button><figcaption>&ldquo;Photographers <span class="v">captured, snapped, frozen</span> a moment in time.&rdquo;</figcaption></figure>
+            <figure data-cat="bench"><button type="button" aria-label="Enlarge: The ocean waves surge, swell, and recede in a mesmerizing dance along the coastline."><img src="projects/media/openchair/waves.jpg" alt="The ocean waves surge, swell, and recede in a mesmerizing dance along the coastline." width="900" height="900" loading="lazy" decoding="async"></button><figcaption>&ldquo;The ocean waves <span class="v">surge, swell, and recede</span> in a mesmerizing dance along the coastline.&rdquo;</figcaption></figure>
+            <figure data-cat="bench"><button type="button" aria-label="Enlarge: A detective gathers, collects, stores clues for a case."><img src="projects/media/openchair/detective.jpg" alt="A detective gathers, collects, stores clues for a case." width="900" height="900" loading="lazy" decoding="async"></button><figcaption>&ldquo;A detective <span class="v">gathers, collects, stores</span> clues for a case.&rdquo;</figcaption></figure>
+            <figure data-cat="bench"><button type="button" aria-label="Enlarge: Children drawing, colouring, painting on large sheets of paper."><img src="projects/media/openchair/drawing.jpg" alt="Children drawing, colouring, painting on large sheets of paper." width="900" height="900" loading="lazy" decoding="async"></button><figcaption>&ldquo;Children <span class="v">drawing, colouring, painting</span> on large sheets of paper.&rdquo;</figcaption></figure>
+            <figure data-cat="bench"><button type="button" aria-label="Enlarge: A basketball player shoots, hoops, launches the ball towards the hoop."><img src="projects/media/openchair/basketball.jpg" alt="A basketball player shoots, hoops, launches the ball towards the hoop." width="900" height="900" loading="lazy" decoding="async"></button><figcaption>&ldquo;A basketball player <span class="v">shoots, hoops, launches</span> the ball towards the hoop.&rdquo;</figcaption></figure>
+            <figure data-cat="bench"><button type="button" aria-label="Enlarge: The chess player thought, pondered, strategized moves ahead."><img src="projects/media/openchair/chess.jpg" alt="The chess player thought, pondered, strategized moves ahead." width="900" height="900" loading="lazy" decoding="async"></button><figcaption>&ldquo;The chess player <span class="v">thought, pondered, strategized</span> moves ahead.&rdquo;</figcaption></figure>
+            <figure data-cat="bench"><button type="button" aria-label="Enlarge: The athlete vaulted, hurdled, jumped over obstacles."><img src="projects/media/openchair/hurdles.jpg" alt="The athlete vaulted, hurdled, jumped over obstacles." width="900" height="900" loading="lazy" decoding="async"></button><figcaption>&ldquo;The athlete <span class="v">vaulted, hurdled, jumped</span> over obstacles.&rdquo;</figcaption></figure>
+            <figure data-cat="bench"><button type="button" aria-label="Enlarge: A skateboarder ollies, jumps, leaps over obstacles."><img src="projects/media/openchair/skate.jpg" alt="A skateboarder ollies, jumps, leaps over obstacles." width="900" height="900" loading="lazy" decoding="async"></button><figcaption>&ldquo;A skateboarder <span class="v">ollies, jumps, leaps</span> over obstacles.&rdquo;</figcaption></figure>
+            <figure data-cat="bench"><button type="button" aria-label="Enlarge: A potter moulded, shaped, formed clay on a spinning wheel."><img src="projects/media/openchair/potter.jpg" alt="A potter moulded, shaped, formed clay on a spinning wheel." width="900" height="900" loading="lazy" decoding="async"></button><figcaption>&ldquo;A potter <span class="v">moulded, shaped, formed</span> clay on a spinning wheel.&rdquo;</figcaption></figure>
+            <figure data-cat="bench"><button type="button" aria-label="Enlarge: Soldiers marched, advanced, moved in formation towards the battlefield."><img src="projects/media/openchair/soldiers.jpg" alt="Soldiers marched, advanced, moved in formation towards the battlefield." width="900" height="900" loading="lazy" decoding="async"></button><figcaption>&ldquo;Soldiers <span class="v">marched, advanced, moved</span> in formation towards the battlefield.&rdquo;</figcaption></figure>
+            <figure data-cat="bench"><button type="button" aria-label="Enlarge: Hikers backpacking, trekking, and navigating rugged terrain."><img src="projects/media/openchair/hikers.jpg" alt="Hikers backpacking, trekking, and navigating rugged terrain." width="900" height="900" loading="lazy" decoding="async"></button><figcaption>&ldquo;Hikers <span class="v">backpacking, trekking, and navigating</span> rugged terrain.&rdquo;</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. results -->
+    <section class="oc-sec oc-sec--soft">
+      <div class="container">
+        <span class="eyebrow">Results</span>
+        <h2 class="oc-h2">What changed, in numbers</h2>
+        <p class="oc-intro">Each new version of the dataset was treated as an experiment. These are the results reported for the verb benchmark.</p>
+        <div class="oc-stats">
+          <div><b>~2,300</b><span>unique verbs in the final experiment (read from the chart below)</span></div>
+          <div><b>72% &rarr; 84%</b><span>captions judged good by humans, before vs. after the LLM semantic filter</span></div>
+          <div><b>30&times;</b><span>expansion of the seed caption dataset</span></div>
+          <div><b>3</b><span>vision-language models evaluated: BLIP-2, BLIP-L, GIT-B</span></div>
+        </div>
+        <div class="oc-charts">
+          <div class="panel">
+            <h3>Vocabulary diversity</h3>
+            <p>Unique verbs per experiment, as the filtering improved.</p>
+            <svg viewBox="0 0 460 260" role="img" aria-label="Unique verbs per experiment: about 1,430 in experiment 2, 1,990 in experiment 3 and 2,310 in experiment 4"><line class="grid" x1="52" x2="450" y1="226.0" y2="226.0"/><text x="44" y="230.0" text-anchor="end">0</text><line class="grid" x1="52" x2="450" y1="186.0" y2="186.0"/><text x="44" y="190.0" text-anchor="end">500</text><line class="grid" x1="52" x2="450" y1="146.0" y2="146.0"/><text x="44" y="150.0" text-anchor="end">1,000</text><line class="grid" x1="52" x2="450" y1="106.0" y2="106.0"/><text x="44" y="110.0" text-anchor="end">1,500</text><line class="grid" x1="52" x2="450" y1="66.0" y2="66.0"/><text x="44" y="70.0" text-anchor="end">2,000</text><line class="grid" x1="52" x2="450" y1="26.0" y2="26.0"/><text x="44" y="30.0" text-anchor="end">2,500</text><rect class="bar--dim" x="83.3" y="111.6" width="70" height="114.4" rx="6"/><text class="val" x="118.3" y="103.6" text-anchor="middle">~1,430</text><text x="118.3" y="248" text-anchor="middle">Exp. 2</text><rect class="bar--dim" x="216.0" y="66.8" width="70" height="159.2" rx="6"/><text class="val" x="251.0" y="58.8" text-anchor="middle">~1,990</text><text x="251.0" y="248" text-anchor="middle">Exp. 3</text><rect class="bar" x="348.7" y="41.2" width="70" height="184.8" rx="6"/><text class="val" x="383.7" y="33.2" text-anchor="middle">~2,310</text><text x="383.7" y="248" text-anchor="middle">Exp. 4</text></svg>
+            <p class="fine">Values are approximate, read from Figure 9 of the report. Exp. 4 is the complete pipeline.</p>
+          </div>
+          <div class="panel">
+            <h3>Does the metric agree with people?</h3>
+            <p>For each model, we labelled its verbs by hand and compared our labels with the automatic metric&rsquo;s decisions.</p>
+            <div class="cm">
+            <figure><figcaption>BLIP-2 <span>94% agree</span></figcaption>
+              <table aria-label="BLIP-2: metric versus human labels">
+                <tr><th></th><th>Metric: exists</th><th>Metric: halluc.</th></tr>
+                <tr><th>Human: exists</th><td class="ok">237</td><td class="no">14</td></tr>
+                <tr><th>Human: halluc.</th><td class="no">2</td><td class="ok">1</td></tr>
+              </table></figure>
+            <figure><figcaption>BLIP-L <span>92% agree</span></figcaption>
+              <table aria-label="BLIP-L: metric versus human labels">
+                <tr><th></th><th>Metric: exists</th><th>Metric: halluc.</th></tr>
+                <tr><th>Human: exists</th><td class="ok">198</td><td class="no">2</td></tr>
+                <tr><th>Human: halluc.</th><td class="no">18</td><td class="ok">29</td></tr>
+              </table></figure>
+            <figure><figcaption>GIT-B <span>86% agree</span></figcaption>
+              <table aria-label="GIT-B: metric versus human labels">
+                <tr><th></th><th>Metric: exists</th><th>Metric: halluc.</th></tr>
+                <tr><th>Human: exists</th><td class="ok">154</td><td class="no">26</td></tr>
+                <tr><th>Human: halluc.</th><td class="no">3</td><td class="ok">24</td></tr>
+              </table></figure>
+            </div>
+            <p class="fine">Green: metric and human agree. Red: they disagree. Counts from Figure 13 of the report.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. limitations -->
+    <section class="oc-sec">
+      <div class="container">
+        <span class="eyebrow">Limitations &amp; insights</span>
+        <h2 class="oc-h2">What we learned from where it fails</h2>
+        <div class="insights">
+          <div><b>True but secondary actions get flagged</b><p>A person in the image may really be &ldquo;sitting&rdquo; or &ldquo;wearing&rdquo; something while doing the main action. If the reference caption doesn&rsquo;t mention it, the metric counts it as a hallucination. This was the main weakness we found in GIT-B&rsquo;s results, and points to weighting verbs by how central they are to the scene.</p></div>
+          <div><b>Diffusion models add their own details</b><p>The image model fills in attributes nobody asked for. Those details are missing from the reference caption, so a model that correctly describes them can be penalised.</p></div>
+          <div><b>Adjectives are an open problem</b><p>We also built a parallel pipeline for adjectives. It is exploratory and less mature than the verb benchmark, largely because of the issue above.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. credits -->
+    <section class="oc-sec oc-sec--soft">
+      <div class="container credits">
+        <div>
+          <span class="eyebrow">Credits</span>
+          <h2 class="oc-h2">A collaborative project</h2>
+          <p>Research by <strong>Hagar Shmuely, Iris Eting and Rafi Beinhorn</strong> at Tel Aviv University, 2024. It builds on the open-vocabulary OpenCHAIR metric introduced by Ben-Kish et al. (2023). The results above come from our project report; this work has not been peer reviewed.</p>
+        </div>
+        <ul class="reslinks">
+          <li><a href="https://github.com/irisim/OpenCHAIR-Verbs" target="_blank" rel="noopener"><span>Pipeline code<small>GitHub &middot; irisim/OpenCHAIR-Verbs</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://huggingface.co/datasets/Hagarsh/OpenCHAIR_verb" target="_blank" rel="noopener"><span>OpenCHAIR Verbs benchmark<small>Hugging Face dataset</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://arxiv.org/abs/2312.03631" target="_blank" rel="noopener"><span>Original OpenCHAIR &amp; MOCHa paper<small>Ben-Kish et al., arXiv 2023</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="container" style="padding-bottom:96px">
+        <nav class="case-nav" aria-label="More projects" style="margin-top:0">
+          <a href="snowboard.html"><span>&larr; Previous</span><b>Computer-Vision Snowboarding Game</b></a>
+          <a class="next" href="aruco.html"><span>Next &rarr;</span><b>ArUco Marker Pose Estimation</b></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" aria-label="Image viewer">
+    <img alt="">
+    <div class="lightbox__caption"></div>
+    <button class="lb-btn lb-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="lb-btn lb-next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container">
+      <span>&copy; <span data-year>2026</span> Iris Eting &middot; Herzliya, Israel</span>
+      <span><a href="https://github.com/irisim" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/iris-eting-786a89222/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp; <a href="https://www.instagram.com/iriseting/" target="_blank" rel="noopener">Instagram</a></span>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
